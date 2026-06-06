@@ -1,0 +1,19 @@
+Gateway validator it has only 1 endpoint that will be used to validate that an http call is valid.
+In order to do so it will get a post /validate that will be checking for the rules to ensure it is valid content.
+The /validate endpoint has a body that contains the original call url, headers and body.
+Some examples of the rules are:
+- The body of the original call should not have "javascript", for this use dompurify of npm and jsdom
+- The body of the original call should no thave "sql" for this you can use OWASP CRS with regex rules. Consider the following list that could be extended in the future configuration.
+  -- ;DROP TABLE {name of the table}
+  -- ;TRUNCATE TABLE {name of the table}
+  -- ;UPDATE TABLE {name of the table}
+- The body of the original call should not have "html" for this use sanitize-html. Body is invalid when sanitized value is not the same as the original body.
+- The headers of the original call should have a Bearer should be a valid bearer token. JWT format, it should contain a key and secret too.
+  -- The Key and Secret will be given by environment. 
+  --- In Production take environment variable, if not set should fail at start of the gateway service
+  --- In development it should set by default key "dev" secret "cat" or take the one from environment varialbe if exists
+
+the call and complete /validate request should be not longer than 30 seconds, body to be analysed should not be longer than 1Mb, and last but not least write tests for everything 
+
+Write the gateway service as a javascript service.
+
